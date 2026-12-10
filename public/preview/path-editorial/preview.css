@@ -4,20 +4,17 @@
 .orbittext{animation:drift 18s ease-in-out infinite alternate}.citypin{transition:opacity .4s}@keyframes drift{to{transform:rotate(-4deg);transform-origin:377px 282px}}.space:has(.routefx.flat) .orbittext{animation-play-state:paused}body.inactive .orbittext{animation-play-state:paused}
 #lock:after{content:"";height:1px;width:100%;position:absolute;bottom:18%;background:var(--amber);transform-origin:left;animation:routeLock .72s both}@keyframes routeLock{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-/* The camera is pinned until the road meets the first editorial section. */
-#home { --camera-top:72px }
-#home.enhanced { height:245svh }
-.enhanced .stage { position:sticky;top:var(--camera-top) }
-.enhanced .space { height:calc(100svh - var(--camera-top) - 67px) }
-#ribbon { width:100%;height:100%;position:absolute;inset:0;pointer-events:none;opacity:var(--particles,0) }
-#scene { opacity:var(--earth,1) }
-.intro,.topnote,.sceneinfo { opacity:var(--copy,1) }
-.seam { position:absolute;bottom:0;left:0;right:0;height:2px;background:#e0a33a;opacity:var(--seam,0) }
-#services { border-top:2px solid #e0a33a }
-.enhanced .bar {background:var(--ink); position:absolute;bottom:0;width:100%;opacity:var(--copy,1)}
-.enhanced .space {height:calc(100svh - var(--camera-top))}
-@media(max-width:760px){#home{--camera-top:59px}.enhanced #scene{bottom:62px;height:47%}.enhanced .sceneinfo{bottom:68px}}
-@media(prefers-reduced-motion:reduce){#home.enhanced{height:auto}.enhanced .stage{position:relative;top:0}.enhanced .bar{position:static}.seam{opacity:1}}
-@media(max-height:500px){.enhanced .intro{top:40%;transform:translateY(-35%)}.enhanced .intro h1{font-size:58px}.enhanced .topnote{display:none}.enhanced .tag{margin:3px 0}.enhanced #scene{height:80%;width:55%}}
-
-.ribbon-fallback{display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:var(--particles,0)}#ribbon.flat+.ribbon-fallback{display:block}
+#home{--globe:1;--lock:0;--line:0;--tracking:-.077em;--type:0}
+#scene>svg{opacity:var(--globe)}
+#flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand-lock{position:absolute;top:49%;left:50%;width:min(48%,38vh);aspect-ratio:1;transform:translate(-50%,-50%);opacity:var(--lock);pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fcf9ee 30%,#dadbcf 66%,#c1cbd1 100%);box-shadow:0 0 65px #adc9e022}
+.brand-lock img{width:100%;height:100%}.brand-lock i{position:absolute;left:81%;top:19%;width:9%;aspect-ratio:1;background:#fff5c0;clip-path:polygon(50% 0,56% 42%,100% 50%,56% 55%,50% 100%,44% 56%,0 50%,43% 44%);opacity:var(--flash,0);transform:translate(-50%,-50%)}
+.hero-line{position:absolute;left:2%;right:2%;top:49%;height:1px;background:linear-gradient(90deg,transparent,#e0a33a 15%,#e0a33a 85%,transparent);opacity:var(--line);pointer-events:none;z-index:-1}
+#scene{isolation:isolate}.hero-line i{position:absolute;width:14%;height:3px;top:-1px;background:linear-gradient(90deg,transparent,#ffe8a4,transparent);filter:drop-shadow(0 0 4px #ffad34);opacity:0}
+.pulse i{animation:cross 1.15s ease-in-out}#home[data-office=jp] .pulse i{animation-direction:reverse}@keyframes cross{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:86%;opacity:0}}
+h1{position:relative;letter-spacing:var(--tracking);color:rgba(242,240,232,calc(1 - var(--type)))}h1>i{color:rgba(232,185,98,calc(1 - var(--type)))}h1 span{position:absolute;inset:0;font:500 .86em/1.2 Arial,sans-serif;letter-spacing:inherit;color:#f2f0e8;opacity:var(--type)}h1 span i{color:#e8b962}
+.direction{color:#d6be91;font:14px var(--serif);margin:8px 0}.sceneinfo{font-variant-numeric:tabular-nums}.sceneinfo #altitude{color:#e2bd80}.sceneinfo #coordinates{color:#a3adb5}
+#services{border-top:2px solid #e0a33a}#home.landed #flight{opacity:var(--echo,0)}
+@media(max-width:760px){.sceneinfo{gap:5px;font-size:8px}.tag{margin-bottom:12px}#scene{height:49%}.direction{font-size:12px}}
+#scene.rotating svg image,#scene.rotating svg #route,#scene.rotating svg path[filter]{opacity:0}#scene svg image{transition:opacity .25s}#scene.rotating svg{background:radial-gradient(closest-side at 50% 50%,#15243780,transparent)}
+.hero-line.pulse{animation:illuminate 1.15s}@keyframes illuminate{0%,90%{opacity:.95}100%{opacity:var(--line)}}
